@@ -1,0 +1,63 @@
+<div class="app-container">
+  <h1>Student Management</h1>
+
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div class="card">
+    <h2>{{ selectedStudent ? 'Edit Student' : 'Add Student' }}</h2>
+    <label>
+      First Name
+      <input type="text" [(ngModel)]="formModel.first_name" />
+    </label>
+    <label>
+      Last Name
+      <input type="text" [(ngModel)]="formModel.last_name" />
+    </label>
+    <label>
+      Email
+      <input type="email" [(ngModel)]="formModel.email" />
+    </label>
+    <label>
+      Grade
+      <select [(ngModel)]="formModel.grade">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="F">F</option>
+      </select>
+    </label>
+
+    <div class="actions">
+      <button (click)="saveStudent()">{{ selectedStudent ? 'Update' : 'Create' }}</button>
+      <button class="secondary" (click)="resetForm()" type="button">Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Student List</h2>
+    <table class="student-list">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Grade</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td>{{ student.id }}</td>
+          <td>{{ student.first_name }} {{ student.last_name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.grade }}</td>
+          <td class="actions">
+            <button (click)="editStudent(student)">Edit</button>
+            <button class="secondary" (click)="deleteStudent(student)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
